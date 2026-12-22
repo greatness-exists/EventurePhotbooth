@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>Eventure Photobooths GH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="typography.css">
+</head>
+<body>
+  <!-- "Say cheese" loader -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-camera" aria-hidden="true">
+      <span class="cam-top"></span>
+      <span class="cam-lens"><span class="cam-glass"></span></span>
+      <span class="cam-flash"></span>
+    </div>
+    <div class="loader-count" id="loader-count" aria-hidden="true">3</div>
+    <p class="loader-text" id="loader-text">Say cheese! 😁</p>
+    <button type="button" class="loader-skip">Skip</button>
+  </div>
+  <div class="flash-overlay" id="flash" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Glow Effects -->
+  <div class="glow-effect-1"></div>
+  <div class="glow-effect-2"></div>
+
+  <!-- Navigation -->
+  <nav class="glass-nav">
+    <div class="nav-brand">
+      <span class="logo-icon">📸</span>
+      <span class="logo-text">EVENTURE PHOTOBOOTHS GH</span>
+    </div>
+    <div class="nav-menu" id="nav-menu">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#booking" class="nav-cta">Book Now</a>
+    </div>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">≡</button>
+  </nav>
+
+  <!-- Hero Section with 3D Carousel -->
+  <header class="hero-section">
+    <div class="hero-content">
+      <h1>
+        <span class="hero-line-1">Where Every</span>
+        <span class="hero-line-2">Moment</span>
+        <span class="hero-line-3">Becomes <em class="scribble">Magic</em></span>
+      </h1>
+      <p class="hero-subtext">Premium photobooth experiences for Ghana's most unforgettable events</p>
+      <div class="hero-buttons">
+        <a href="#gallery" class="btn-primary">See Our Work</a>
+        <a href="#pricing" class="btn-secondary">View Packages</a>
+      </div>
+    </div>
+    <div class="carousel-3d" id="interactive-carousel">
+      <!-- 3D items injected via JS -->
+    </div>
+  </header>
+
+  <!-- Scrolling ribbon -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Say Cheese <b>✦</b> Weddings <b>✦</b> Birthdays <b>✦</b> Corporate Events <b>✦</b> Instant Prints <b>✦</b> Fun Props <b>✦</b> Made in Accra <b>✦</b></span>
+      <span>Say Cheese <b>✦</b> Weddings <b>✦</b> Birthdays <b>✦</b> Corporate Events <b>✦</b> Instant Prints <b>✦</b> Fun Props <b>✦</b> Made in Accra <b>✦</b></span>
+    </div>
+  </div>
+
+  <!-- Experience Showcase -->
+  <section class="experience-showcase" id="experience">
+    <div class="section-intro">
+      <span class="section-label">The Experience</span>
+      <h2>More Than <em>Just Photos</em></h2>
+      <p>We create interactive moments that your guests will remember</p>
+    </div>
+    
+    <div class="experience-grid">
+      <div class="experience-card">
+        <div class="experience-icon">✨</div>
+        <h3>Instant Prints</h3>
+        <p>High-quality prints in seconds with custom templates</p>
+      </div>
+      
+      <div class="experience-card">
+        <div class="experience-icon">🎭</div>
+        <h3>Fun Props</h3>
+        <p>Hundreds of props to match your event theme</p>
+      </div>
+      
+      <div class="experience-card">
+        <div class="experience-icon">📲</div>
+        <h3>Digital Sharing</h3>
+        <p>Instant social media uploads with your event hashtag</p>
+      </div>
+      
+      <div class="experience-card">
+        <div class="experience-icon">🎨</div>
+        <h3>Custom Backdrops</h3>
+        <p>Tailored to your event's color scheme and branding</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Holographic Gallery Section -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-header">
+      <h2>Our Recent <em>Work</em></h2>
+      <div class="gallery-controls">
+        <button class="gallery-filter active" data-filter="all">All</button>
+        <button class="gallery-filter" data-filter="wedding">Weddings</button>
+        <button class="gallery-filter" data-filter="corporate">Corporate</button>
+        <button class="gallery-filter" data-filter="party">Parties</button>
+      </div>
+    </div>
+    
+    <div class="gallery-grid">
+      <div class="gallery-item wedding" data-category="wedding" data-keywords="wedding marriage couple">
+        <div class="gallery-item-content">
+          <div class="hologram-effect"></div>
+          <div class="gallery-hover-label">Wedding</div>
+        </div>
+      </div>
+      <div class="gallery-item corporate" data-category="corporate" data-keywords="corporate business professional">
+        <div class="gallery-item-content">
+          <div class="hologram-effect"></div>
+          <div class="gallery-hover-label">Corporate</div>
+        </div>
+      </div>
+      <div class="gallery-item party" data-category="party" data-keywords="party birthday celebration">
+        <div class="gallery-item-content">
+          <div class="hologram-effect"></div>
+          <div class="gallery-hover-label">Birthday</div>
+        </div>
+      </div>
+      <div class="gallery-item wedding" data-category="wedding" data-keywords="wedding marriage couple">
+        <div class="gallery-item-content">
+          <div class="hologram-effect"></div>
+          <div class="gallery-hover-label">Wedding</div>
+        </div>
+      </div>
+    </div>
+    
+    <a href="#" class="btn-secondary">View Full Gallery →</a>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing-section" id="pricing">
+    <div class="pricing-header">
+      <span class="section-label">Simple Pricing</span>
+      <h2>Packages For <em>Every Event</em></h2>
+      <p>All packages include setup, attendant, and basic props</p>
+    </div>
+    
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <h3>Essential</h3>
+        <div class="price">₵1,500</div>
+        <ul class="features-list">
+          <li>2 hours coverage</li>
+          <li>Unlimited digital photos</li>
+          <li>50 premium prints</li>
+          <li>Basic backdrop</li>
+        </ul>
+        <a href="#booking" class="btn-outline" data-package="Essential">Book Now</a>
+      </div>
+      
+      <div class="pricing-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <h3>Premium</h3>
+        <div class="price">₵2,500</div>
+        <ul class="features-list">
+          <li>4 hours coverage</li>
+          <li>Unlimited digital photos</li>
+          <li>Unlimited premium prints</li>
+          <li>Custom backdrop</li>
+          <li>Online gallery</li>
+        </ul>
+        <a href="#booking" class="btn-primary" data-package="Premium">Book Now</a>
+      </div>
+      
+      <div class="pricing-card">
+        <h3>Deluxe</h3>
+        <div class="price">₵3,800</div>
+        <ul class="features-list">
+          <li>Full day coverage</li>
+          <li>Unlimited digital photos</li>
+          <li>Unlimited premium prints</li>
+          <li>Custom branded templates</li>
+          <li>360° photo option</li>
+        </ul>
+        <a href="#booking" class="btn-outline" data-package="Deluxe">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="booking-section" id="booking">
+    <div class="section-intro">
+      <span class="section-label">Book Your Date</span>
+      <h2>Let's Make It <em>Official</em></h2>
+      <p>Pick an available date, tell us about your event, and we'll confirm on WhatsApp or email</p>
+    </div>
+
+    <div class="booking-wrap">
+      <div class="calendar">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>
+          <h3 id="cal-title" aria-live="polite"></h3>
+          <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-dow" aria-hidden="true">
+          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend">
+          <span><i class="free"></i>Available</span>
+          <span><i class="busy"></i>Booked</span>
+          <span><i class="pick"></i>Selected</span>
+        </div>
+        <p class="cal-note" id="cal-note" aria-live="polite"></p>
+      </div>
+
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="fullName" type="text" maxlength="80" autocomplete="name" required aria-describedby="err-fullName">
+            <span class="field-error" id="err-fullName"></span>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone / WhatsApp</label>
+            <input id="f-phone" name="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="024 123 4567" required aria-describedby="err-phone">
+            <span class="field-error" id="err-phone"></span>
+          </div>
+          <div class="field full">
+            <label for="f-email">Email (optional)</label>
+            <input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="err-email">
+            <span class="field-error" id="err-email"></span>
+          </div>
+          <div class="field">
+            <label for="f-event">Event type</label>
+            <select id="f-event" name="eventType" required aria-describedby="err-eventType">
+              <option value="" selected disabled>Select…</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Corporate">Corporate</option>
+              <option value="Birthday / Party">Birthday / Party</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="field-error" id="err-eventType"></span>
+          </div>
+          <div class="field">
+            <label for="f-package">Package</label>
+            <select id="f-package" name="packageName" required aria-describedby="err-packageName">
+              <option value="" selected disabled>Select…</option>
+              <option value="Essential">Essential (₵1,500)</option>
+              <option value="Premium">Premium (₵2,500)</option>
+              <option value="Deluxe">Deluxe (₵3,800)</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+            <span class="field-error" id="err-packageName"></span>
+          </div>
+          <div class="field">
+            <label for="f-date">Event date</label>
+            <input id="f-date" type="text" readonly placeholder="Pick a date on the calendar" aria-describedby="err-date">
+            <span class="field-error" id="err-date"></span>
+          </div>
+          <div class="field">
+            <label for="f-venue">Venue / location</label>
+            <input id="f-venue" name="venue" type="text" maxlength="120" required aria-describedby="err-venue">
+            <span class="field-error" id="err-venue"></span>
+          </div>
+          <div class="field full">
+            <label for="f-message">Anything else? (optional)</label>
+            <textarea id="f-message" name="message" maxlength="500" aria-describedby="err-message"></textarea>
+            <span class="field-error" id="err-message"></span>
+          </div>
+        </div>
+
+        <!-- Honeypot: hidden from people, bots fill it in -->
+        <div class="hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Send on WhatsApp</button>
+          <button type="button" class="btn-secondary" id="send-email">Send by Email</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to <em>Elevate</em> Your Event?</h2>
+      <p>Contact us today to check availability and customize your package</p>
+      <a href="#booking" class="btn-cta">Get a Quote</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <span class="logo-icon">📸</span>
+          <span class="logo-text">EVENTURE</span>
+        </div>
+        <p>Creating unforgettable photo experiences across Ghana since 2020</p>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#about">About Us</a>
+        <a href="#experience">The Experience</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>hello@eventurephotobooth.com</p>
+        <p>+233 123 456 789</p>
+        <p>Accra, Ghana</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2025 Eventure Photobooths GH. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Voice Search UI -->
+  <button type="button" class="voice-search" aria-label="Voice search">🎤</button>
+  <div class="voice-feedback" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"
+          integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"
+          integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE"
+          crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+  <script src="extras.js"></script>
+</body>
+</html>
